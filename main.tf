@@ -91,7 +91,7 @@ resource "aws_security_group" "instance_sg" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.ssh_cidr]
   }
 
   egress {
@@ -140,7 +140,7 @@ resource "aws_launch_template" "app" {
 
   tag_specifications {
     resource_type = "instance"
-    tags           = { Name = "devops-asg-instance" }
+    tags          = { Name = "devops-asg-instance" }
   }
 }
 

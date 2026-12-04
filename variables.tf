@@ -45,3 +45,8 @@ variable "desired_capacity" {
   type        = number
   default     = 2
 }
+
+variable "ssh_cidr" {
+  description = "CIDR allowed to SSH (your IP, e.g. 1.2.3.4/32)"
+  type        = string
+}
