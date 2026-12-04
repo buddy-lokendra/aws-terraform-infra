@@ -128,15 +128,7 @@ resource "aws_launch_template" "app" {
 
   vpc_security_group_ids = [aws_security_group.instance_sg.id]
 
-  user_data = base64encode(<<-EOF2
-    #!/bin/bash
-    dnf update -y
-    dnf install -y nginx
-    systemctl enable nginx
-    systemctl start nginx
-    echo "<h1>Live: $(hostname -f)</h1><p>VPC + ALB + Auto Scaling by Lokendra Pandit</p>" > /usr/share/nginx/html/index.html
-  EOF2
-  )
+  user_data = filebase64("${path.module}/user_data.sh")
 
   tag_specifications {
     resource_type = "instance"
