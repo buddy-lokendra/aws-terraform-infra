@@ -1,5 +1,14 @@
+# Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
-terraform.tfvars
+*.tfplan
 crash.log
+override.tf
+override.tf.json
+
+# Secrets
+terraform.tfvars
+*.pem
+*.key
+.env
